@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afifa Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#020617;color:#e2e8f0;font-family:'Inter',sans-serif;overflow-x:hidden;transition:0.3s}
+
+/* Light mode */
+body.light{background:#f8fafc;color:#0f172a}
+
+/* Cursor glow */
+.cursor-glow{position:fixed;width:200px;height:200px;background:radial-gradient(circle,rgba(56,189,248,0.2),transparent 60%);pointer-events:none;transform:translate(-50%,-50%);z-index:0}
+
+/* Sidebar */
+.sidebar{position:fixed;left:0;top:0;height:100%;width:80px;background:rgba(15,23,42,0.8);backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;padding-top:30px}
+.sidebar a{writing-mode:vertical-rl;margin:20px 0;text-decoration:none;color:#94a3b8;font-size:14px;transition:0.3s}
+.sidebar a:hover,.active{color:#38bdf8}
+
+/* Main */
+.main{margin-left:100px;padding:40px}
+
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:60px;color:#38bdf8}
+.hero p{margin:15px 0;font-size:20px;color:#cbd5f5}
+
+.typing{border-right:2px solid #38bdf8;white-space:nowrap;overflow:hidden;width:0;animation:typing 3s steps(30,end) forwards,blink 0.6s infinite}
+@keyframes typing{to{width:350px}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* Button */
+.btn{display:inline-block;margin-top:20px;padding:10px 20px;border-radius:30px;background:linear-gradient(90deg,#38bdf8,#818cf8);color:black;text-decoration:none;font-weight:bold}
+
+/* Sections */
+.section{margin:80px 0}
+.section h2{margin-bottom:20px;font-size:28px;border-left:4px solid #38bdf8;padding-left:10px}
+
+/* Cards */
+.card{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);padding:20px;border-radius:20px;transition:0.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(56,189,248,0.2)}
+
+/* Timeline */
+.timeline{border-left:2px solid #334155;padding-left:20px}
+.timeline-item{margin-bottom:25px;position:relative}
+.timeline-item::before{content:"";position:absolute;left:-11px;top:5px;width:15px;height:15px;background:#38bdf8;border-radius:50%}
+
+/* Skills */
+.skill{margin:15px 0}
+.bar{height:8px;background:#1e293b;border-radius:10px}
+.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border-radius:10px;animation:grow 2s ease}
+@keyframes grow{from{width:0}}
+
+/* Contact */
+.contact a{display:inline-block;margin-right:15px;color:#38bdf8;text-decoration:none}
+
+/* Toggle */
+.toggle{position:fixed;top:20px;right:20px;padding:8px 15px;border-radius:20px;background:#38bdf8;color:black;cursor:pointer;font-size:12px}
+
+/* Scroll animation */
+.hidden{opacity:0;transform:translateY(40px);transition:0.6s}
+.show{opacity:1;transform:translateY(0)}
+
+footer{margin-top:50px;font-size:14px;opacity:0.6}
+
+/* Responsive */
+@media(max-width:768px){
+.sidebar{display:none}
+.main{margin:0;padding:20px}
+.hero h1{font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor-glow" id="cursor"></div>
+<div class="toggle" onclick="toggleMode()">Toggle Mode</div>
+
+<div class="sidebar">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="main">
+
+<section class="hero">
+<h1>Afifa Sanofar</h1>
+<p class="typing">C | C++ | Python | Web Developer</p>
+<a href="#projects" class="btn">View Work</a>
+</section>
+
+<section id="about" class="section hidden">
+<h2>About</h2>
+<div class="card">
+<p>
+I am a Computer Science student with a strong foundation in C, C++, and Python, along with hands-on experience in web technologies. 
+I have developed skills in problem-solving, data structures, and building efficient applications.
+ My experience includes working on frontend and backend development, creating responsive web interfaces, and developing practical software solutions. 
+ I enjoy building real-world projects, exploring new technologies, and continuously improving my coding and development skills.
+</p>
+
+</div>
+</section>
+
+<section id="projects" class="section hidden">
+<h2>Projects</h2>
+<div class="timeline">
+
+<div class="timeline-item card">
+<h3>Cinematic Birthday Web Experience</h3>
+<p>An interactive birthday web experience featuring cinematic transitions, animated storytelling, music integration, balloon effects, and a dynamic memory gallery</p>
+</div>
+
+
+<div class="timeline-item card">
+<h3>Portfolio Website</h3>
+<p>Designed and developed a responsive personal portfolio using HTML, CSS, and JavaScript with modern UI/UX.</p>
+</div>
+
+</div>
+</section>
+
+<section id="skills" class="section hidden">
+<h2>Technical Expertise</h2>
+<p style="margin-bottom:30px;color:#94a3b8;">Specialized in building efficient systems, scalable applications, and modern web solutions.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+
+<style>
+.icon-box{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:10px;
+    font-size:22px;
+    background:rgba(56,189,248,0.1);
+}
+</style>
+
+<div class="card">
+<div class="icon-box">💻</div>
+<h3>Programming</h3>
+<p style="margin:10px 0;color:#94a3b8;">Core coding and logic building</p>
+<div>
+<span class="tag">C</span>
+<span class="tag">C++</span>
+<span class="tag">Python</span>
+</div>
+</div>
+
+<div class="card">
+<div class="icon-box">🧠</div>
+<h3>Data Structures</h3>
+<p style="margin:10px 0;color:#94a3b8;">Efficient problem solving</p>
+<div>
+<span class="tag">Stacks</span>
+<span class="tag">Queues</span>
+<span class="tag">Linked List</span>
+<span class="tag">Trees</span>
+</div>
+</div>
+
+<div class="card">
+<div class="icon-box">🌐</div>
+<h3>Web Development</h3>
+<p style="margin:10px 0;color:#94a3b8;">Frontend & UI design</p>
+<div>
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="section contact hidden">
+  <h2>Contact</h2>
+  <p>If you'd like to collaborate, discuss projects, or just connect.</p>
+
+  <div style="margin-top:20px;line-height:2;">
+    <p>
+      🔗 <strong>LinkedIn:</strong> 
+      <a href="https://www.linkedin.com/in/afifa-sanofar-1783553a7" target="_blank">
+        linkedin-profile
+      </a>
+    </p>
+    
+    
+    <p>
+      📧 <strong>Email:</strong> 
+      <a href="mailto:717825p203@kce.ac.in">
+        717825p203@kce.ac.in
+      </a>
+    </p>
+
+    <p>
+      📞 <strong>Phone:</strong> 
+      <a href="tel:+917418846600">
+        +91 74188 46600
+      </a>
+    </p>
+
+  </div>
+</section>
+
+<footer>
+<p>© 2026 Afifa</p>
+</footer>
+
+</div>
+
+<script>
+// cursor glow
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+cursor.style.left=e.clientX+'px';
+cursor.style.top=e.clientY+'px';
+});
+
+// dark/light toggle
+function toggleMode(){
+document.body.classList.toggle('light');
+}
+
+// scroll reveal
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){entry.target.classList.add('show');}
+});
+});
+document.querySelectorAll('.hidden').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
